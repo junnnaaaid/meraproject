@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+    <script>
+        const districts = {
+            "Jammu & Kashmir": ["Srinagar", "Jammu", "Baramulla", "Anantnag"],
+            "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik"],
+            "Delhi": ["New Delhi", "South Delhi", "North Delhi"],
+            "Karnataka": ["Bengaluru", "Mysuru", "Mangalore"]
+            // 👉 Add all states + districts here
+        };
+
+        function updateDistricts() {
+            let state = document.getElementById("state").value;
+            let districtDropdown = document.getElementById("district");
+            districtDropdown.innerHTML = "";
+            if (districts[state]) {
+                districts[state].forEach(d => {
+                    let option = document.createElement("option");
+                    option.value = d;
+                    option.text = d;
+                    districtDropdown.add(option);
+                });
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>User Registration</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required><br>
+        <input type="tel" name="phone" placeholder="Phone Number" required><br>
+        <input type="email" name="email" placeholder="Email" required><br>
+        <input type="text" name="id_card" placeholder="ID Card Number" required><br>
+
+        <label>State:</label>
+        <select name="state" id="state" onchange="updateDistricts()" required>
+            <option value="">Select State</option>
+            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Karnataka">Karnataka</option>
+            <!-- 👉 Add all Indian states -->
+        </select><br>
+
+        <label>District:</label>
+        <select name="district" id="district" required>
+            <option value="">Select District</option>
+        </select><br>
+
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>
